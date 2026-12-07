@@ -1,0 +1,25 @@
+{
+  "name": "sharx",
+  "version": "1.0.0",
+  "description": "Cross-platform SSH connection manager",
+  "type": "module",
+  "bin": {
+    "sharx": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "bun build ./src/index.ts --compile --outfile dist/sharx",
+    "build:win": "bun build ./src/index.ts --compile --target windows --outfile dist/sharx",
+    "build:linux": "bun build ./src/index.ts --compile --target linux --outfile dist/sharx-linux",
+    "build:mac": "bun build ./src/index.ts --compile --target darwin --outfile dist/sharx-mac",
+    "build:all": "bun run build:win && bun run build:linux && bun run build:mac",
+    "dev": "bun run src/index.ts"
+  },
+  "dependencies": {
+    "@inquirer/prompts": "^7.0.0",
+    "ssh2": "^1.16.0"
+  },
+  "devDependencies": {
+    "@types/ssh2": "^1.15.0",
+    "typescript": "^5.7.0"
+  }
+}
