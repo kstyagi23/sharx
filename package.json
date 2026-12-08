@@ -1,25 +1,37 @@
 {
   "name": "sharx",
-  "version": "1.0.0",
-  "description": "Cross-platform SSH connection manager",
+  "version": "2.0.0",
+  "description": "Secure, scriptable, cross-platform SSH workspace",
   "type": "module",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=22" },
   "bin": {
-    "sharx": "./src/index.ts"
+    "sharx": "./dist/index.js"
   },
+  "files": ["dist/*.js", "dist/*.d.ts", "README.md", "SECURITY.md", "docs", "examples"],
   "scripts": {
-    "build": "bun build ./src/index.ts --compile --outfile dist/sharx",
-    "build:win": "bun build ./src/index.ts --compile --target windows --outfile dist/sharx",
-    "build:linux": "bun build ./src/index.ts --compile --target linux --outfile dist/sharx-linux",
-    "build:mac": "bun build ./src/index.ts --compile --target darwin --outfile dist/sharx-mac",
-    "build:all": "bun run build:win && bun run build:linux && bun run build:mac",
-    "dev": "bun run src/index.ts"
+    "build": "tsc",
+    "build:binary": "node scripts/build.mjs --host",
+    "build:all": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit && tsc --project tsconfig.test.json && tsc --project tsconfig.compile.json",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "test:binary": "node scripts/test-binary.mjs",
+    "dev": "tsx src/index.ts",
+    "prepack": "npm run build"
   },
   "dependencies": {
-    "@inquirer/prompts": "^7.0.0",
-    "ssh2": "^1.16.0"
+    "@inquirer/prompts": "^7.10.1",
+    "commander": "^14.0.2",
+    "cross-spawn": "^7.0.6",
+    "ssh2": "^1.17.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@types/node": "^22.19.0",
+    "@types/cross-spawn": "^6.0.6",
     "@types/ssh2": "^1.15.0",
-    "typescript": "^5.7.0"
+    "bun-types": "1.4.2",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
   }
 }

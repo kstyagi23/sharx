@@ -19,3 +19,9 @@ dist/
 # OS
 .DS_Store
 Thumbs.db
+
+# Local secrets, audit output and package archives
+.env
+.env.*
+*.tgz
+coverage/
