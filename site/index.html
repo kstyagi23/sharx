@@ -5,10 +5,12 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="page">
+  <div class="page landing">
     <header class="header">
       <a class="wordmark" href="./" aria-label="Sharx home">sharx<span aria-hidden="true">.</span></a>
       <nav aria-label="Main navigation">
+        <a class="nav-commands" href="#commands">Commands</a>
+        <a href="#get-started">Download</a>
         <a href="./guide/">Guide <span aria-hidden="true">↗</span></a>
         <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
           <svg data-icon="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.4 13.3A8.5 8.5 0 0 1 10.7 3.6 8.5 8.5 0 1 0 20.4 13.3Z"/></svg>
@@ -20,70 +22,106 @@
 
     <main id="main">
       <section class="hero" aria-labelledby="hero-title">
-        <p class="eyebrow">A SMALL TOOL FOR YOUR TERMINAL</p>
-        <h1 id="hero-title">SSH.<br><span>Minus the friction.</span></h1>
-        <p class="intro">Save your servers once.<br>Connect by name. Get on with your work.</p>
-
-        <div class="terminal" aria-label="Register and connect to an SSH server">
-          <div class="command-row">
-            <span class="prompt" aria-hidden="true">$</span>
-            <code id="command-add">sharx add</code>
-            <button class="icon-button copy-button" type="button" data-copy="command-add" aria-label="Copy sharx add command">{{copy_icon}}</button>
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow"><span class="version">v{{version}}</span> CROSS-PLATFORM SSH CLI</p>
+          <h1 id="hero-title">Your servers.<br><span>A name away.</span></h1>
+          <p class="intro">Save the host, user, and credentials once.<br>From then on, all you need is a name.</p>
+          <div class="hero-actions">
+            <a class="button" href="#get-started">Get Sharx <span aria-hidden="true">↘</span></a>
+            <a class="text-link" href="./guide/">Read the guide <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="command-row">
-            <span class="prompt" aria-hidden="true">$</span>
-            <code id="command-connect">sharx connect production</code>
-            <button class="icon-button copy-button" type="button" data-copy="command-connect" aria-label="Copy connection command">{{copy_icon}}</button>
+          <p class="platforms">Windows <span aria-hidden="true">/</span> macOS <span aria-hidden="true">/</span> Linux</p>
+        </div>
+
+        <figure class="session">
+          <figcaption class="session-bar"><span>~/workspace</span><span>EXAMPLE SESSION</span></figcaption>
+          <div class="session-body">
+            <p class="terminal-comment"># Give your server a name.</p>
+            <div class="command-row">
+              <span class="prompt" aria-hidden="true">$</span>
+              <code id="command-add">sharx add</code>
+              <button class="icon-button copy-button" type="button" data-copy="command-add" aria-label="Copy sharx add command">{{copy_icon}}</button>
+            </div>
+            <dl class="session-fields">
+              <div><dt>Registry name</dt><dd>production</dd></div>
+              <div><dt>Host</dt><dd>203.0.113.10</dd></div>
+              <div><dt>Username</dt><dd>deploy</dd></div>
+              <div><dt>Authentication</dt><dd>SSH key</dd></div>
+            </dl>
+            <p class="session-saved"><span aria-hidden="true">↳</span> Connection tested. Profile saved.</p>
           </div>
-        </div>
-
-        <div class="hero-bottom">
-          <a class="text-link" href="#get-started">Get Sharx <span aria-hidden="true">↓</span></a>
-          <p class="platforms">Windows · macOS · Linux</p>
-        </div>
-      </section>
-
-      <section class="section" id="get-started" aria-labelledby="install-title">
-        <div class="section-heading">
-          <h2 id="install-title">A minute to get started.</h2>
-          <span class="version">v{{version}}</span>
-        </div>
-        <p class="section-copy">One executable. No runtime to install.</p>
-        {{downloads}}
+          <div class="session-connect">
+            <p class="terminal-comment"># That’s the last time you type the details.</p>
+            <div class="command-row">
+              <span class="prompt" aria-hidden="true">$</span>
+              <code id="command-connect">sharx connect production</code>
+              <button class="icon-button copy-button" type="button" data-copy="command-connect" aria-label="Copy connection command">{{copy_icon}}</button>
+            </div>
+            <p class="remote-prompt">deploy@production <span>~</span> <span aria-hidden="true">→ <span class="cursor"></span></span></p>
+          </div>
+        </figure>
       </section>
 
       <section class="section commands" id="commands" aria-labelledby="commands-title">
-        <h2 id="commands-title">Not just a saved connection.</h2>
-        <p class="section-copy">Run a command. Move a file. Open a tunnel.</p>
+        <div class="section-intro">
+          <p class="eyebrow">01 / BEYOND THE LOGIN</p>
+          <h2 id="commands-title">One name.<br>Every workflow.</h2>
+          <p class="section-copy">The same saved profile, wherever the work takes you.</p>
+          <a class="text-link" href="./guide/">All commands <span aria-hidden="true">↗</span></a>
+        </div>
         <div class="examples">
-          <div class="example">
-            <span class="example-label">EXECUTE</span>
+          <article class="example">
+            <div class="example-heading"><h3>Run a command.</h3><span>EXEC</span></div>
+            <p>Remote execution. Your pipes and exit codes, intact.</p>
             <div class="command-row">
+              <span class="prompt" aria-hidden="true">$</span>
               <code id="command-exec">sharx exec production -- uptime</code>
               <button class="icon-button copy-button" type="button" data-copy="command-exec" aria-label="Copy remote execution example">{{copy_icon}}</button>
             </div>
-          </div>
-          <div class="example">
-            <span class="example-label">TRANSFER</span>
+          </article>
+          <article class="example">
+            <div class="example-heading"><h3>Move a file.</h3><span>SFTP</span></div>
+            <p>Local to remote. Remote to local. Same syntax.</p>
             <div class="command-row">
+              <span class="prompt" aria-hidden="true">$</span>
               <code id="command-copy">sharx cp ./app.log production:/tmp/app.log</code>
               <button class="icon-button copy-button" type="button" data-copy="command-copy" aria-label="Copy file transfer example">{{copy_icon}}</button>
             </div>
-          </div>
-          <div class="example">
-            <span class="example-label">TUNNEL</span>
+          </article>
+          <article class="example">
+            <div class="example-heading"><h3>Bring a port home.</h3><span>TUNNEL</span></div>
+            <p>Forward a remote service to your localhost.</p>
             <div class="command-row">
+              <span class="prompt" aria-hidden="true">$</span>
               <code id="command-tunnel">sharx tunnel production -L 8080:localhost:80</code>
               <button class="icon-button copy-button" type="button" data-copy="command-tunnel" aria-label="Copy port forwarding example">{{copy_icon}}</button>
             </div>
-          </div>
+          </article>
         </div>
-        <p class="security-note">Encrypted credentials. Verified host keys.<br>Your SSH workspace stays on your machine.</p>
+      </section>
+
+      <aside class="security-strip" aria-labelledby="security-title">
+        <svg class="security-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="m12 3 8 3v6c0 4-4 7-8 9-4-2-8-5-8-9V6l8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div>
+          <h2 id="security-title">Your credentials stay yours.</h2>
+          <p>OS keychain or an encrypted vault. Verified host keys. Local by default.</p>
+        </div>
+        <a class="text-link" href="./security/">The security model <span aria-hidden="true">↗</span></a>
+      </aside>
+
+      <section class="section install" id="get-started" aria-labelledby="install-title">
+        <div class="section-intro">
+          <p class="eyebrow">02 / MAKE YOURSELF AT HOME</p>
+          <h2 id="install-title">Less setup.<br>More shell.</h2>
+          <p class="section-copy">One executable, with the runtime built in.<br>Pick your platform and you’re on your way.</p>
+          <span class="release-note">SHARX / v{{version}}</span>
+        </div>
+        <div class="installation">{{downloads}}</div>
       </section>
     </main>
 
     <footer class="footer">
-      <span>Less ceremony. More terminal.</span>
+      <div class="footer-brand"><a class="wordmark" href="./" aria-label="Sharx home">sharx<span aria-hidden="true">.</span></a><span>A little closer to your servers.</span></div>
       <nav aria-label="Footer navigation">
         <a href="./security/">Security</a>
         {{repo_link}}

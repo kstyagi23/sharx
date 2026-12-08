@@ -113,7 +113,7 @@ export async function buildSite(options = {}) {
   <meta name="twitter:title" content="${escape(title)}">
   <meta name="twitter:description" content="${escape(summary)}">
   ${url ? `<link rel="canonical" href="${escape(url)}"><meta property="og:url" content="${escape(url)}">` : ''}
-  ${image ? `<meta property="og:image" content="${escape(image)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Sharx. SSH, minus the friction."><meta name="twitter:image" content="${escape(image)}">` : ''}
+  ${image ? `<meta property="og:image" content="${escape(image)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Sharx. Your servers. A name away."><meta name="twitter:image" content="${escape(image)}">` : ''}
   <link rel="icon" type="image/svg+xml" href="${prefix}assets/favicon.svg">
   <link rel="preload" href="${prefix}assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>${themeBoot}</script>
@@ -141,14 +141,32 @@ export async function buildSite(options = {}) {
       downloads.set(name, `./downloads/${name}`);
     }
   }
-  let install = '<p class="unavailable">Release downloads are not configured for this build. <a href="./guide/">Build from source →</a></p>';
+  const installCommand = name => name.endsWith('.exe') ? `.\\${name} regpath add` : `chmod +x ./${name}\n./${name} regpath add`;
+  const installShell = name => name.endsWith('.exe') ? 'PowerShell' : 'Terminal';
+  let install = '<p class="unavailable">Release downloads are not configured for this build. <a href="./guide/">Build from source ↗</a></p>';
   if (available.length) {
-    install = `<div class="download-row"><div class="select-wrap"><label class="sr-only" for="download-platform">Choose your operating system and chip</label><select id="download-platform">${available.map(([name, label, href]) => `<option value="${escape(href)}" data-filename="${name}">${escape(label)}</option>`).join('')}</select></div><a class="download-button" id="download-button" href="${escape(available[0][2])}" download="${available[0][0]}">Download v${escape(version)} <span aria-hidden="true">↓</span></a></div>
-    <div class="download-notes">${downloads.has('SHA256SUMS') ? `<a href="${escape(downloads.get('SHA256SUMS'))}">Verify checksum ↗</a>` : ''}${downloads.has(`sharx-${version}.tgz`) ? `<a href="${escape(downloads.get(`sharx-${version}.tgz`))}" download>Node.js package ↗</a>` : ''}<a href="./guide/">Install guide ↗</a></div>
-    <details class="download-alternatives"><summary>All builds</summary><ul>${available.map(([, label, href]) => `<li><a href="${escape(href)}" download>${escape(label)}</a></li>`).join('')}</ul></details>`;
+    install = `<ol class="install-steps">
+      <li><span class="step-number" aria-hidden="true">01</span><div>
+        <div class="step-heading"><h3>Download your build.</h3></div>
+        <div class="download-row"><div class="select-wrap" id="download-select" hidden><label class="sr-only" for="download-platform">Choose your operating system and chip</label><select id="download-platform">${available.map(([name, label, href]) => `<option value="${escape(href)}" data-filename="${name}" data-install="${escape(installCommand(name)).replaceAll('\n', '&#10;')}" data-shell="${installShell(name)}">${escape(label)}</option>`).join('')}</select></div><a class="download-button" id="download-button" href="${escape(available[0][2])}" download="${available[0][0]}">Download <span aria-hidden="true">↓</span></a></div>
+        <noscript><p class="install-hint">The download and commands below are for ${escape(available[0][1])}. Other platforms are listed under All builds; see the install guide for setup.</p></noscript>
+        <div class="download-notes">${downloads.has('SHA256SUMS') ? `<a href="${escape(downloads.get('SHA256SUMS'))}">Checksums ↗</a>` : ''}${downloads.has(`sharx-${version}.tgz`) ? `<a href="${escape(downloads.get(`sharx-${version}.tgz`))}" download>Node.js package ↗</a>` : ''}<a href="./guide/">Install guide ↗</a></div>
+        <details class="download-alternatives"><summary>All builds</summary><ul>${available.map(([, label, href]) => `<li><a href="${escape(href)}" download>${escape(label)}</a></li>`).join('')}</ul></details>
+      </div></li>
+      <li><span class="step-number" aria-hidden="true">02</span><div>
+        <div class="step-heading"><h3>Put it on your PATH.</h3><span id="install-shell">${installShell(available[0][0])}</span></div>
+        <p class="install-hint">Keep the file in a permanent folder. Run this from that folder.</p>
+        <div class="install-code"><pre><code id="command-install">${escape(installCommand(available[0][0]))}</code></pre><button class="icon-button copy-button" type="button" data-copy="command-install" aria-label="Copy PATH registration commands">${copyIcon}</button></div>
+      </div></li>
+      <li><span class="step-number" aria-hidden="true">03</span><div class="install-start">
+        <div class="step-heading"><h3>Open a new terminal.</h3></div>
+        <div class="command-row"><span class="prompt" aria-hidden="true">$</span><code id="command-first-server">sharx add</code><button class="icon-button copy-button" type="button" data-copy="command-first-server" aria-label="Copy first server command">${copyIcon}</button></div>
+        <p class="install-hint">Follow the prompts to save your first server.</p>
+      </div></li>
+    </ol>`;
   }
   const template = await fs.readFile(path.join(source, 'index.html'), 'utf8');
-  const html = template.replace('{{head}}', head('Sharx — Secure, cross-platform SSH CLI', description, '', './', true))
+  const html = template.replace('{{head}}', head('Sharx — Save SSH servers. Connect by name.', description, '', './', true))
     .replaceAll('{{version}}', escape(version)).replaceAll('{{copy_icon}}', copyIcon).replace('{{downloads}}', install)
     .replace('{{repo_link}}', repository ? `<a href="${escape(repository)}" rel="noopener noreferrer">Source ↗</a>` : '<a href="./guide/">Guide</a>');
   await write(path.join(output, 'index.html'), html);

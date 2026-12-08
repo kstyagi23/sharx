@@ -133,12 +133,20 @@ test('theme toggle, storage synchronization, copy feedback and build selection w
   const rootElement = element({ dataset: { theme: 'light' } });
   const toggle = element(), meta = element(), status = element();
   const button = element({ dataset: { copy: 'snippet' }, attributes: { 'aria-label': 'Copy command' } });
-  const option = element({ value: './downloads/sharx-linux-arm64', dataset: { filename: 'sharx-linux-arm64' }, textContent: 'Linux · ARM64' });
+  const option = element({
+    value: './downloads/sharx-linux-arm64', textContent: 'Linux · ARM64',
+    dataset: { filename: 'sharx-linux-arm64', install: 'chmod +x ./sharx-linux-arm64\n./sharx-linux-arm64 regpath add', shell: 'Terminal' },
+  });
   const select = element({ selectedOptions: [option] }), download = element();
-  const nodes = { '[data-theme-toggle]': toggle, 'meta[name="theme-color"]': meta, '#copy-status': status, '#download-platform': select, '#download-button': download };
+  const install = element(), shell = element(), selector = element({ hidden: true });
+  const installCopy = element({ dataset: { copy: 'command-install' }, attributes: { 'aria-label': 'Copy PATH registration commands' } });
+  const nodes = { '[data-theme-toggle]': toggle, 'meta[name="theme-color"]': meta, '#copy-status': status,
+    '#download-platform': select, '#download-button': download, '#command-install': install,
+    '#install-shell': shell, '#download-select': selector };
   const stored = new Map(), copied = [], timers = [], windowEvents = {};
   const document = { documentElement: rootElement, querySelector: key => nodes[key] ?? null,
-    querySelectorAll: () => [button], getElementById: () => ({ textContent: 'sharx connect production' }) };
+    querySelectorAll: () => [button, installCopy],
+    getElementById: id => id === 'command-install' ? install : { textContent: 'sharx connect production' } };
   const context = {
     document, navigator: { clipboard: { writeText: async value => { copied.push(value); } } },
     localStorage: { setItem: (key, value) => stored.set(key, value) },
@@ -163,4 +171,22 @@ test('theme toggle, storage synchronization, copy feedback and build selection w
   select.listeners.change();
   assert.equal(download.href, './downloads/sharx-linux-arm64');
   assert.equal(download.attributes.download, 'sharx-linux-arm64');
+  assert.equal(selector.hidden, false);
+  assert.equal(shell.textContent, 'Terminal');
+  assert.equal(install.textContent, 'chmod +x ./sharx-linux-arm64\n./sharx-linux-arm64 regpath add');
+  await installCopy.listeners.click();
+  assert.equal(copied.at(-1), install.textContent);
+
+  select.selectedOptions = [element({
+    value: './downloads/sharx-windows-arm64.exe', textContent: 'Windows · ARM64',
+    dataset: { filename: 'sharx-windows-arm64.exe', install: '.\\sharx-windows-arm64.exe regpath add', shell: 'PowerShell' },
+  })];
+  select.listeners.change();
+  assert.equal(download.attributes.download, 'sharx-windows-arm64.exe');
+  assert.equal(download.href, './downloads/sharx-windows-arm64.exe');
+  assert.equal(download.attributes['aria-label'], 'Download Sharx for Windows · ARM64');
+  assert.equal(shell.textContent, 'PowerShell');
+  assert.equal(install.textContent, '.\\sharx-windows-arm64.exe regpath add');
+  await installCopy.listeners.click();
+  assert.equal(copied.at(-1), '.\\sharx-windows-arm64.exe regpath add');
 });

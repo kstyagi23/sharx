@@ -1,6 +1,6 @@
 # Sharx landing page
 
-A small static site: white by default, optional persistent dark mode, self-hosted Geist/Geist Mono, copyable commands, real release downloads and a readable guide. No client framework, analytics, cookies or external font requests.
+A small static site: white by default, optional persistent dark mode, self-hosted Geist/Geist Mono, an illustrated SSH session, copyable workflow examples and a three-step install flow. Selecting a build updates both the download and its platform-specific PATH commands. A readable guide covers the rest. No client framework, analytics, cookies or external font requests.
 
 ```sh
 npm ci
@@ -38,7 +38,7 @@ Build without local release files using `npm run build:site -- --no-downloads`. 
 
 The build provides semantic/server-rendered HTML, unique page titles/descriptions, SoftwareApplication/TechArticle JSON-LD, a 1200×630 PNG social card, SVG favicon, font preloading, robots.txt, canonical URLs, a sitemap, noindex 404 page and optional static-host security headers (`_headers`, supported by Netlify/Cloudflare Pages).
 
-The guide/security pages are generated from the existing project documentation. Geist font licenses ship with the output. Browser scripting is limited to theme preference, copy buttons and selecting a download. Reduced-motion settings, visible keyboard focus, labels and live copy feedback are included.
+The guide/security pages are generated from the existing project documentation. Geist font licenses ship with the output. Browser scripting is limited to theme preference, copy buttons and selecting a download with matching setup commands. Without JavaScript, the default build and its commands remain available, along with direct links to every build. Reduced-motion settings, visible keyboard focus, labels and live copy feedback are included.
 
 ## Checks
 

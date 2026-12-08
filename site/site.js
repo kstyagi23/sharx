@@ -71,6 +71,9 @@
 
   const platform = document.querySelector('#download-platform');
   const download = document.querySelector('#download-button');
+  const install = document.querySelector('#command-install');
+  const shell = document.querySelector('#install-shell');
+  const selector = document.querySelector('#download-select');
   function updateDownload() {
     if (!platform || !download) return;
     const selected = platform.selectedOptions[0];
@@ -78,9 +81,12 @@
     download.href = selected.value;
     download.setAttribute('download', selected.dataset.filename);
     download.setAttribute('aria-label', `Download Sharx for ${selected.textContent}`);
+    if (install) install.textContent = selected.dataset.install;
+    if (shell) shell.textContent = selected.dataset.shell;
   }
   if (platform) {
     platform.addEventListener('change', updateDownload);
     updateDownload();
+    if (selector) selector.hidden = false;
   }
 })();
