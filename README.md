@@ -56,9 +56,37 @@ Outputs are in **`dist/binaries/`**, alongside **`SHA256SUMS`**:
 
 Windows ARM64 is optional when using a Bun release without that compilation target. The tested build supports it. x64 Windows/Linux builds use Bun's baseline CPU target rather than requiring AVX2.
 
-Rename the executable to `sharx` (`sharx.exe` on Windows), put it in your PATH, and on Unix run `chmod +x sharx`. Verify the download checksum before using it. `build-all.ps1` and `build-all.sh` wrap the same build script.
+Verify the download checksum before using the executable, and on Unix make it executable with `chmod +x ./sharx-linux-x64` (use your platform's filename). You can register it on PATH automatically as described below, or rename it to `sharx` (`sharx.exe` on Windows) and put it in your PATH manually. `build-all.ps1` and `build-all.sh` wrap the same build script.
 
 **Mobile limits:** Android/Termux can use the Node.js distribution with the password-protected vault. Bun does not produce Android/iOS binaries here. iOS/iPadOS do not support a normal standalone SSH CLI executable; they would need a separate native companion application. These platforms have not been device-tested.
+
+### Register Sharx on PATH
+
+Run the downloaded executable once by its path; it does not need to be renamed:
+
+```powershell
+# Windows PowerShell
+.\sharx-windows-x64.exe regpath add
+```
+
+```sh
+# Linux/macOS: use your platform's executable
+./sharx-linux-x64 regpath add
+
+# Or register the built Node.js distribution
+node dist/index.js regpath add
+```
+
+Open a **new terminal**, then use `sharx` from any directory. To reverse the registration:
+
+```sh
+sharx regpath remove
+```
+
+- Registration is **per user**, without administrator access: Windows updates only the raw user PATH in `HKCU\Environment`; Linux/macOS add a marked block to the detected shell's startup files (Bash, Zsh, Fish, or POSIX sh/dash/ksh).
+- A managed launcher in `~/.sharx/bin` points to this executable or Node build. Keep the original build in a stable location; to register a different build, remove the previous registration first.
+- Both commands are safe to repeat; repeating `add` also configures a newly detected shell. Removal deletes only the managed launcher and Sharx's additions, preserving unrelated PATH entries and shell configuration. It does **not** uninstall Sharx, remove SSH profiles, or undo a separate `npm link`/global npm install.
+- PATH registration is independent of `--home` / `SHARX_HOME` and does not unlock the SSH vault. `--json` and `--quiet` work as with other commands. Existing terminals keep their old environment; restart them after adding or removing.
 
 ## Everyday commands
 
@@ -284,5 +312,9 @@ No test needs cloud credentials or accesses production servers. Native mux tests
 GitHub workflows verify Node 22/24 on Windows/macOS/Linux, audit dependencies, run CodeQL, and validate checksums before tag-triggered releases. A GitHub remote and a pushed version tag are needed to run/publish those workflows; local builds do not publish anything.
 
 See [architecture](docs/architecture.md), [security model](SECURITY.md), and [implementation/validation status](docs/status.md).
+
+## Landing page
+
+Run `npm run build:site` and open `site/dist/index.html`. The static landing page includes a persistent dark toggle, self-hosted fonts, copyable commands, release downloads, a guide and SEO metadata. Configure `SHARX_SITE_URL` with the real deployment URL to enable canonical URLs and the sitemap. See [site setup](site/README.md).
 
 No public open-source license has been chosen yet (`UNLICENSED`); choose one before publishing source for reuse.

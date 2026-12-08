@@ -10,13 +10,31 @@ test('CLI version, help and structured usage errors work in real Node processes'
   const home = await temporary(); t.after(() => fs.rm(home, { recursive: true, force: true }));
   assert.deepEqual(JSON.parse((await runCLI(home, ['--json'])).stdout), []);
   assert.equal((await runCLI(home, ['version'])).stdout.trim(), `sharx ${VERSION}`);
-  const help = await runCLI(home, ['--help']); assert.equal(help.code, 0); assert.match(help.stdout, /tunnel/); assert.match(help.stdout, /team/);
+  const help = await runCLI(home, ['--help']); assert.equal(help.code, 0); assert.match(help.stdout, /tunnel/); assert.match(help.stdout, /team/); assert.match(help.stdout, /regpath/);
   const unknown = await runCLI(home, ['--json', 'not-a-command']); assert.equal(unknown.code, 2); assert.match(JSON.parse(unknown.stderr).error.message, /unknown command/i);
   const missing = await runCLI(home, ['show', 'missing', '--json']); assert.equal(missing.code, 4); assert.equal(JSON.parse(missing.stderr).error.code, 'NOT_FOUND');
   const port = await runCLI(home, ['--json', 'add', 'bad', '--host', '127.0.0.1', '--username', USER, '--port', '22.5', '--skip-test']);
   assert.equal(port.code, 2); assert.equal(port.stdout, '');
   const injected = await runCLI(home, ['open', 'sharx://connect/missing', '--accept-new', '--json']);
   assert.equal(injected.code, 2); assert.match(JSON.parse(injected.stderr).error.message, /single URL/);
+});
+test('CLI regpath help, idempotent removal and source-build errors do not unlock the vault', async t => {
+  const home = await temporary(); t.after(() => fs.rm(home, { recursive: true, force: true }));
+  const env = { HOME: home, USERPROFILE: home, SHARX_MASTER_PASSWORD: undefined };
+  const help = await runCLI(home, ['regpath', '--help'], '', env);
+  assert.equal(help.code, 0); assert.match(help.stdout, /add/); assert.match(help.stdout, /remove/);
+  const unknown = await runCLI(home, ['regpath', 'unknown', '--json'], '', env);
+  assert.equal(unknown.code, 2);
+  const removed = await runCLI(home, ['regpath', 'remove', '--quiet', '--json'], '', env);
+  assert.equal(removed.code, 0, removed.stderr);
+  assert.equal(JSON.parse(removed.stdout).action, 'remove'); assert.equal(JSON.parse(removed.stdout).changed, false);
+  if (!process.env.SHARX_TEST_BINARY) {
+    const added = await runCLI(home, ['regpath', 'add', '--json'], '', env);
+    assert.equal(added.code, 2); assert.match(JSON.parse(added.stderr).error.message, /Build Sharx first.*PATH/);
+  }
+  assert.equal(await fs.readFile(path.join(home, 'key.json')).catch(() => null), null);
+  assert.equal(await fs.readFile(path.join(home, 'servers.json')).catch(() => null), null);
+  assert.equal(await fs.readFile(path.join(home, '.sharx', 'regpath.json')).catch(() => null), null);
 });
 test('scripted registration tests before saving, stores no plaintext and supports aliases/tags/rename/remove', async t => {
   const home = await temporary(), server = await startSSH(); t.after(server.close); t.after(() => fs.rm(home, { recursive: true, force: true }));

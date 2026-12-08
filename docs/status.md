@@ -20,6 +20,7 @@ All four phases have concrete implementations:
 - Team Git safety: local temporary/bare repos, push, and unrelated staged-file refusal.
 - Plugin approval/tampering and disabled hooks.
 - Dashboard token, Host/Origin, method, CSP and secret-redaction boundaries.
+- PATH registration: idempotence, ownership/conflict checks, shell-file preservation and launcher forwarding; Windows PATH round-trips use an isolated test registry key, never the real user PATH.
 - Standalone binaries and checksum validation for the supported OS/CPU target set.
 
 ## Platform/service-specific validation still needed
@@ -29,6 +30,7 @@ All four phases have concrete implementations:
 - macOS Keychain / Linux Secret Service behavior should be verified with unlocked real desktop keyrings. Their adapters are implemented; Windows's native adapter is tested locally.
 - AWS/GCP and 1Password/Bitwarden/Vault parsers/commands are fixture-tested. No production account has been used, so validate them with your own authenticated CLI sessions.
 - Desktop URL registration is implemented for Windows/macOS/Linux but should be exercised on the target desktop; it is intentionally not installed during normal tests.
+- PATH registration shell adapters are fixture-tested; fresh-terminal behavior and desktop environment notifications should also be checked on each target OS.
 - Android/Termux is a Node runtime option, not a tested downloadable mobile binary. iOS needs a separate native application.
 
 ## Release boundary

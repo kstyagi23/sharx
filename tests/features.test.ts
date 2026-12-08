@@ -19,7 +19,8 @@ import { temporary, registryAt, profile, PASSWORD } from './helpers.js';
 
 test('shell completions are secret-free and use the cached alias endpoint', () => {
   for (const shell of ['bash', 'zsh', 'fish', 'powershell']) {
-    const script = completion(shell); assert.match(script, /sharx complete/); assert.match(script, /connect/); assert.ok(!script.includes(PASSWORD));
+    const script = completion(shell); assert.match(script, /sharx complete/); assert.match(script, /connect/); assert.match(script, /regpath/);
+    assert.ok(script.includes('add remove') || script.includes("'add', 'remove'")); assert.ok(!script.includes(PASSWORD));
   }
   assert.throws(() => completion('cmd'), /Supported shells/);
   assert.ok(fuzzyScore('prd', 'production') > 0); assert.equal(fuzzyScore('zzz', 'production'), -1);

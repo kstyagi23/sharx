@@ -14,10 +14,10 @@ export function parseConnectURI(value: string): string {
   try { return nameSchema.parse(decodeURIComponent(url.pathname.slice(1))); }
   catch { throw new SharxError('Invalid registry name in Sharx connect URL.', 'USAGE', 2); }
 }
-export function executableCommand(): string[] {
+export function executableCommand(purpose = 'installing a protocol handler'): string[] {
   const compiled = Boolean(process.versions.bun) && !/^bun(?:\.exe)?$/i.test(path.basename(process.execPath));
   if (compiled) return [process.execPath];
-  if (!process.argv[1] || /\.ts$/.test(process.argv[1])) throw new SharxError('Build Sharx first (npm run build) before installing a protocol handler.', 'USAGE', 2);
+  if (!process.argv[1] || /\.ts$/.test(process.argv[1])) throw new SharxError(`Build Sharx first (npm run build) before ${purpose}.`, 'USAGE', 2);
   return [process.execPath, path.resolve(process.argv[1])];
 }
 function winQuote(value: string): string {

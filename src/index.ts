@@ -26,6 +26,7 @@ import { atomicWrite, expandPath, safeDisplay, shellQuote, stdinText } from './u
 import { checkServers } from './health.js';
 import { startDashboard } from './dashboard.js';
 import { openBrowser, parseConnectURI, launchTerminal, installProtocol, uninstallProtocol } from './protocol.js';
+import { registerPath } from './regpath.js';
 
 export const VERSION = '2.0.0';
 type GlobalOptions = { home?: string; json?: boolean; quiet?: boolean; yes?: boolean; acceptNew?: boolean; hooks?: boolean };
@@ -425,6 +426,17 @@ export function createCLI(): Command {
           process.once('SIGINT', stop); process.once('SIGTERM', stop); dashboard.server.once('error', fail);
         });
       } finally { await dashboard.close(); }
+    });
+  const regpath = program.command('regpath').description('Add or remove Sharx on your user PATH (no administrator access)');
+  for (const action of ['add', 'remove'] as const) regpath.command(action)
+    .description(action === 'add' ? 'Register this Sharx build on PATH' : 'Undo the managed Sharx PATH registration')
+    .action(async (_opts, command) => {
+      const options = globals(command), output = new Output(options.json, options.quiet);
+      const result = await registerPath(action);
+      const message = action === 'add'
+        ? result.changed ? 'Sharx registered on your user PATH. Open a new terminal to use sharx.' : 'Sharx is already registered on your user PATH.'
+        : result.changed ? 'Sharx PATH registration removed. Open a new terminal to refresh PATH.' : 'No Sharx PATH registration to remove.';
+      output.success(message, result);
     });
   const protocol = program.command('protocol').description('Explicit user-level sharx: URL handler registration');
   protocol.command('install').action(async (_opts, command) => {

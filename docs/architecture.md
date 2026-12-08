@@ -19,6 +19,7 @@ Sharx is a Node.js/TypeScript ESM application with an optional Bun standalone bu
 | `cloud.ts` | Read-only authenticated AWS/gcloud CLI discovery adapters |
 | `team.ts` | Credential-free team format and explicit safe Git workflows |
 | `dashboard.ts`, `protocol.ts` | Read-only loopback UI and validated desktop connect links |
+| `regpath.ts` | Reversible per-user PATH registration, owned launchers and shell/native environment adapters |
 | `output.ts`, `utils.ts`, `errors.ts` | Structured output, safe process spawning, shared utilities/errors |
 
 ## Registry lifecycle
@@ -45,6 +46,8 @@ ControlMaster is a separate native backend because ssh2 does not implement the O
 Cloud/password-manager adapters use official CLIs rather than embedding account logins or large SDKs. Authentication/refresh/session management remains in the existing provider tools. Process calls use `cross-spawn` so npm `.cmd` wrappers work on Windows. Arbitrary provider errors are not relayed.
 
 Plugins are trusted self-contained ESM files, not untrusted “extensions”. Team files deliberately cannot install them or enable commands. The dashboard has no write/execute API.
+
+PATH registration is independent of vault selection. It journals ownership in `~/.sharx/regpath.json` before changes, creates a user-only launcher in `~/.sharx/bin`, and preserves unrelated configuration on removal. Windows reads/writes the raw HKCU PATH with its original registry value type and broadcasts an environment-change notification. POSIX registration uses marked, duplicate-safe shell startup blocks and preserves existing file modes and symlinks. Existing or modified launchers/blocks are never overwritten silently.
 
 ## Development
 
