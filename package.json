@@ -24,7 +24,7 @@
   "dependencies": {
     "@inquirer/prompts": "^7.10.1",
     "commander": "^14.0.2",
-    "cross-spawn": "^7.0.6",
+    "cross-spawn": "^8.0.0",
     "ssh2": "^1.17.0",
     "zod": "^4.6.7"
   },
