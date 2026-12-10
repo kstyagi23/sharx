@@ -5,7 +5,7 @@ import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
-const root = fileURLToPath(new URL("../../", import.meta.url));
+const root = fileURLToPath(new URL("../", import.meta.url));
 const { version } = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"));
 const binary = process.env.SHARX_SMOKE_BINARY;
 
@@ -41,7 +41,7 @@ test("the built CLI exposes the core commands without prompting", () => {
 });
 
 test("unknown commands fail with a useful error", () => {
-  const result = run("__sharx_ci_unknown_command__");
+  const result = run("__sharx_smoke_unknown_command__");
   assert.notEqual(result.status, 0, "Unknown commands must not succeed");
   assert.match(result.stderr, /unknown command/i);
 });

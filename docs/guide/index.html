@@ -1,0 +1,319 @@
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sharx guide — Sharx</title>
+  <meta name="description" content="Installation, saved SSH servers, remote commands, SFTP transfers, tunnels, credentials, and team workflows.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sharx">
+  <meta property="og:title" content="Sharx guide — Sharx">
+  <meta property="og:description" content="Installation, saved SSH servers, remote commands, SFTP transfers, tunnels, credentials, and team workflows.">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sharx guide — Sharx">
+  <meta name="twitter:description" content="Installation, saved SSH servers, remote commands, SFTP transfers, tunnels, credentials, and team workflows.">
+  <link rel="canonical" href="https://kstyagi23.github.io/sharx/guide/"><meta property="og:url" content="https://kstyagi23.github.io/sharx/guide/">
+  <meta property="og:image" content="https://kstyagi23.github.io/sharx/assets/social.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Sharx. Your servers. A name away."><meta name="twitter:image" content="https://kstyagi23.github.io/sharx/assets/social.png">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preload" href="../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('sharx.theme')==='dark'?'dark':'light'}catch{document.documentElement.dataset.theme='light'}</script>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Sharx guide — Sharx","description":"Installation, saved SSH servers, remote commands, SFTP transfers, tunnels, credentials, and team workflows.","url":"https://kstyagi23.github.io/sharx/guide/","image":"https://kstyagi23.github.io/sharx/assets/social.png"}</script></head><body><a class="skip-link" href="#main">Skip to content</a><div class="page"><header class="header"><a class="wordmark" href="../" aria-label="Sharx home">sharx<span aria-hidden="true">.</span></a><nav aria-label="Main navigation"><a href="../guide/">Guide ↗</a><button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false"><svg data-icon="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.4 13.3A8.5 8.5 0 0 1 10.7 3.6 8.5 8.5 0 1 0 20.4 13.3Z"/></svg><svg data-icon="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="sr-only">Toggle dark mode</span></button></nav></header><main id="main" class="guide"><a class="back-link" href="../">← Back to Sharx</a><h1>Sharx guide</h1><nav class="guide-toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#install-develop">Install / develop</a></li><li><a href="#everyday-commands">Everyday commands</a></li><li><a href="#remote-commands-files-tunnels">Remote commands, files, tunnels</a></li><li><a href="#security-and-credentials">Security and credentials</a></li><li><a href="#ssh-config-and-completions">SSH config and completions</a></li><li><a href="#automation">Automation</a></li><li><a href="#team-workflows">Team workflows</a></li><li><a href="#optional-dashboard-and-plugins">Optional dashboard and plugins</a></li><li><a href="#verification-and-release">Verification and release</a></li><li><a href="#landing-page">Landing page</a></li></ul></nav><p><a href="../">Project overview</a> · <a href="../security/">Security model</a> · <a href="./development.html">Development</a></p>
+<p><strong>A secure, scriptable SSH workspace for your terminal.</strong></p>
+<p>Register a server once. Connect, execute commands, copy files, open tunnels, and share safe profiles with your team.</p>
+<div class="guide-code"><pre><code id="guide-code-1" class="language-sh">sharx add
+sharx connect production
+</code></pre><button class="icon-button copy-button" type="button" data-copy="guide-code-1" aria-label="Copy code example 1"><svg data-copy-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><svg data-check-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg></button></div>
+<p>Sharx asks for a registry name, host, port, username, and password/private key. It verifies the SSH connection before saving, asks you to verify an unfamiliar host fingerprint, and stores credentials securely. <code>sharx</code> without arguments opens a searchable, recency-ranked server picker in a terminal.</p>
+<h2 id="install-develop">Install / develop</h2>
+<h3 id="nodejs-distribution">Node.js distribution</h3>
+<p>Requires <strong>Node.js 22+</strong>. Bun is not required to run the Node distribution.</p>
+<div class="guide-code"><pre><code id="guide-code-2" class="language-sh">npm ci
+npm run build
+node dist/index.js --help
+
+# Optional: install the local CLI into your PATH
+npm link
+sharx add
+</code></pre><button class="icon-button copy-button" type="button" data-copy="guide-code-2" aria-label="Copy code example 2"><svg data-copy-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><svg data-check-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg></button></div>
+<p>Or run the source with <code>npm run dev -- --help</code>.</p>
+<p>For an installable Node package, run <code>npm pack</code> after building, then install the generated <code>sharx-2.0.0.tgz</code> with <code>npm install -g ./sharx-2.0.0.tgz</code> on a device with Node.js 22+.</p>
+<h3 id="standalone-executables">Standalone executables</h3>
+<p>Requires <strong>Bun 1.4.2+</strong> to build. Executables embed their runtime and need neither Node nor Bun on the target machine.</p>
+<div class="guide-code"><pre><code id="guide-code-3" class="language-sh">npm ci
+npm run build:binary  # current OS/architecture
+npm run build:all     # all supported targets
+</code></pre><button class="icon-button copy-button" type="button" data-copy="guide-code-3" aria-label="Copy code example 3"><svg data-copy-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><svg data-check-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg></button></div>
+<p>Outputs are in <strong><code>dist/binaries/</code></strong>, alongside <strong><code>SHA256SUMS</code></strong>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Executable</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Windows x64</td>
+<td><code>sharx-windows-x64.exe</code></td>
+</tr>
+<tr>
+<td>Windows ARM64</td>
+<td><code>sharx-windows-arm64.exe</code></td>
+</tr>
+<tr>
+<td>Linux x64 / glibc</td>
+<td><code>sharx-linux-x64</code></td>
+</tr>
+<tr>
+<td>Linux ARM64 / glibc</td>
+<td><code>sharx-linux-arm64</code></td>
+</tr>
+<tr>
+<td>Linux x64 / musl (Alpine)</td>
+<td><code>sharx-linux-x64-musl</code></td>
+</tr>
+<tr>
+<td>Linux ARM64 / musl</td>
+<td><code>sharx-linux-arm64-musl</code></td>
+</tr>
+<tr>
+<td>macOS Intel</td>
+<td><code>sharx-darwin-x64</code></td>
+</tr>
+<tr>
+<td>macOS Apple Silicon</td>
+<td><code>sharx-darwin-arm64</code></td>
+</tr>
+</tbody></table></div>
+<p>Windows ARM64 is optional when using a Bun release without that compilation target. The tested build supports it. x64 Windows/Linux builds use Bun&#39;s baseline CPU target rather than requiring AVX2.</p>
+<p>Verify the download checksum before using the executable, and on Unix make it executable with <code>chmod +x ./sharx-linux-x64</code> (use your platform&#39;s filename). You can register it on PATH automatically as described below, or rename it to <code>sharx</code> (<code>sharx.exe</code> on Windows) and put it in your PATH manually. <code>scripts/build-all.ps1</code> and <code>scripts/build-all.sh</code> wrap the same build script.</p>
+<p><strong>Mobile limits:</strong> Android/Termux can use the Node.js distribution with the password-protected vault. Bun does not produce Android/iOS binaries here. iOS/iPadOS do not support a normal standalone SSH CLI executable; they would need a separate native companion application. These platforms have not been device-tested.</p>
+<h3 id="register-sharx-on-path">Register Sharx on PATH</h3>
+<p>Run the downloaded executable once by its path; it does not need to be renamed:</p>
+<div class="guide-code"><pre><code id="guide-code-4" class="language-powershell"># Windows PowerShell
+.\sharx-windows-x64.exe regpath add
+</code></pre><button class="icon-button copy-button" type="button" data-copy="guide-code-4" aria-label="Copy code example 4"><svg data-copy-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><svg data-check-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg></button></div>
+<div class="guide-code"><pre><code id="guide-code-5" class="language-sh"># Linux/macOS: use your platform&#39;s executable
+./sharx-linux-x64 regpath add
+
+# Or register the built Node.js distribution
+node dist/index.js regpath add
+</code></pre><button class="icon-button copy-button" type="button" data-copy="guide-code-5" aria-label="Copy code example 5"><svg data-copy-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><svg data-check-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg></button></div>
+<p>Open a <strong>new terminal</strong>, then use <code>sharx</code> from any directory. To reverse the registration:</p>
+<div class="guide-code"><pre><code id="guide-code-6" class="language-sh">sharx regpath remove
+</code></pre><button class="icon-button copy-button" type="button" data-copy="guide-code-6" aria-label="Copy code example 6"><svg data-copy-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><svg data-check-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg></button></div>
+<ul>
+<li>Registration is <strong>per user</strong>, without administrator access: Windows updates only the raw user PATH in <code>HKCU\Environment</code>; Linux/macOS add a marked block to the detected shell&#39;s startup files (Bash, Zsh, Fish, or POSIX sh/dash/ksh).</li>
+<li>A managed launcher in <code>~/.sharx/bin</code> points to this executable or Node build. Keep the original build in a stable location; to register a different build, remove the previous registration first.</li>
+<li>Both commands are safe to repeat; repeating <code>add</code> also configures a newly detected shell. Removal deletes only the managed launcher and Sharx&#39;s additions, preserving unrelated PATH entries and shell configuration. It does <strong>not</strong> uninstall Sharx, remove SSH profiles, or undo a separate <code>npm link</code>/global npm install.</li>
+<li>PATH registration is independent of <code>--home</code> / <code>SHARX_HOME</code> and does not unlock the SSH vault. <code>--json</code> and <code>--quiet</code> work as with other commands. Existing terminals keep their old environment; restart them after adding or removing.</li>
+</ul>
+<h2 id="everyday-commands">Everyday commands</h2>
+<div class="guide-code"><pre><code id="guide-code-7" class="language-sh">sharx add
+sharx connect prod
+sharx connect                 # searchable picker
+sharx list --tag production
+sharx show prod               # metadata only; never passwords
+sharx edit prod
+sharx rename prod prod-web    # updates profiles that use it as a jump host
+sharx remove prod-web
+sharx test prod
+sharx doctor --concurrency 5
+sharx history
+</code></pre><button class="icon-button copy-button" type="button" data-copy="guide-code-7" aria-label="Copy code example 7"><svg data-copy-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><svg data-check-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg></button></div>
+<p>Flag-based registration supports scripts:</p>
+<div class="guide-code"><pre><code id="guide-code-8" class="language-sh">sharx add bastion --host 203.0.113.10 --username ubuntu \
+  --key ~/.ssh/id_ed25519 --tags production,gateway
+
+sharx add db --host 10.0.0.20 --username ubuntu \
+  --key ~/.ssh/id_ed25519 --jump bastion --tags production,database
+
+sharx connect db
+</code></pre><button class="icon-button copy-button" type="button" data-copy="guide-code-8" aria-label="Copy code example 8"><svg data-copy-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><svg data-check-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg></button></div>
+<p>Unfamiliar fingerprints still require confirmation. In non-interactive onboarding, use <code>--accept-new</code> <strong>only after independently verifying the destination</strong>. It never accepts a changed key. <code>--skip-test</code> explicitly saves a profile without verifying connectivity; failed tests otherwise do not save the profile.</p>
+<p>Password flags containing literal values are intentionally not provided. Use a hidden prompt, a provider reference, or <code>--password-stdin</code> / <code>--passphrase-stdin</code>. <code>--no-save-password</code> uses entered credentials for verification but does not retain them.</p>
+<h2 id="remote-commands-files-tunnels">Remote commands, files, tunnels</h2>
+<div class="guide-code"><pre><code id="guide-code-9" class="language-sh"># Put Sharx options before the registry name, and -- before remote arguments.
+sharx exec prod -- uname -a
+sharx --json exec prod -- &quot;df -h &amp;&amp; uptime&quot;
+printf &#39;hello\n&#39; | sharx exec prod -- cat
+
+sharx cp ./report.txt prod:/tmp/report.txt
+sharx cp prod:/var/log/app.log ./app.log
+sharx cp --recursive ./app prod:/opt/app
+sharx cp --force --preserve prod:/tmp/report.txt ./report.txt
+
+sharx tunnel prod -L 8080:localhost:80
+sharx tunnel prod -R 9000:localhost:3000
+sharx tunnel prod -D 1080
+sharx tunnel prod -L &quot;[::1]:8080:[::1]:80&quot;
+</code></pre><button class="icon-button copy-button" type="button" data-copy="guide-code-9" aria-label="Copy code example 9"><svg data-copy-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><svg data-check-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg></button></div>
+<ul>
+<li><code>exec</code> streams stdin/stdout/stderr and returns the remote exit status. JSON mode captures stdout/stderr (16 MiB limit). <code>--timeout</code> before the registry name sets an execution deadline.</li>
+<li>Copies use <strong>SFTP</strong>, support recursive directories, preserve file modes/timestamps with <code>--preserve</code>, and stage files before renaming. Existing files require <code>--force</code>. A failed replacement never unlinks the original to fake atomicity. Some SFTP servers do not support replacing existing files atomically; those replacements fail safely. Symlinks and special files are not followed/copied.</li>
+<li>Exactly one copy endpoint must be remote. For remote-to-remote, use two copies.</li>
+<li>Tunnels run in the foreground until Ctrl+C. Port <code>0</code> selects an available listening port. Listeners default to loopback. Non-loopback binds need <code>--allow-remote</code>; remote listeners also depend on server forwarding/GatewayPorts policy. The SOCKS5 proxy has <strong>no authentication</strong> and should not be exposed publicly.</li>
+<li>Multi-hop jump chains are supported, with cycle/missing-hop validation and an eight-hop limit. SSH-agent forwarding is deliberately disabled.</li>
+</ul>
+<h3 id="persistent-native-sessions">Persistent native sessions</h3>
+<div class="guide-code"><pre><code id="guide-code-10" class="language-sh">sharx mux start prod
+sharx mux status prod
+sharx connect prod --mux
+sharx mux stop prod
+</code></pre><button class="icon-button copy-button" type="button" data-copy="guide-code-10" aria-label="Copy code example 10"><svg data-copy-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><svg data-check-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg></button></div>
+<p>Native mux uses OpenSSH <code>ControlMaster</code>/<code>ControlPersist</code> on <strong>Linux/macOS</strong>, with strict host checking and key/agent authentication. Add encrypted private keys to <code>ssh-agent</code> first. Stored passwords/passphrases are never passed to native SSH in argv.</p>
+<p><strong>Windows OpenSSH does not support ControlMaster.</strong> Ordinary Sharx interactive sessions, exec, copies, and tunnels work on Windows; <code>mux</code> reports this platform limitation.</p>
+<h2 id="security-and-credentials">Security and credentials</h2>
+<p>All registry content (profiles, fallback secrets, host keys, history, hooks, plugin approvals) is encrypted with <strong>AES-256-GCM</strong> in <code>~/.sharx/servers.json</code>.</p>
+<ul>
+<li>Windows: native <strong>Credential Manager</strong> via <code>CredReadW</code>/<code>CredWriteW</code>.</li>
+<li>macOS: <strong>Keychain</strong> via <code>security</code>.</li>
+<li>Linux: <strong>Secret Service</strong> via <code>secret-tool</code> (install <code>libsecret</code> tools and unlock the desktop keyring).</li>
+<li>The OS keychain stores the random master key and local SSH credentials. If an individual credential cannot fit/be saved, it falls back to the encrypted registry, not plaintext.</li>
+<li>Without a usable keychain, a <strong>master password</strong> derives the key using scrypt. There is no unprotected on-disk master-key fallback.</li>
+<li>For headless use, supply <code>SHARX_MASTER_PASSWORD</code> from your CI/secret manager. For a new password-backed vault, set <code>SHARX_KEYSTORE=password</code>. Never put real passwords in shell history.</li>
+<li><code>SHARX_HOME</code> or <code>--home</code> selects a separate registry. <code>SHARX_KEYSTORE</code> accepts <code>auto</code>, <code>keychain</code>, or <code>password</code> for initialization; it never silently changes an existing vault&#39;s backend.</li>
+<li>Writes are atomic and process-locked. POSIX registry files are mode <code>0600</code>. Windows POSIX mode bits do <strong>not</strong> provide ACL protection; encryption and the per-user credential store provide the credential protection.</li>
+<li>The only unencrypted registry cache is <code>names.json</code>, containing <strong>aliases only</strong>, so tab completion never unlocks the vault.</li>
+<li>Legacy v1 plaintext registries migrate on first access or with <code>sharx vault migrate</code>. No plaintext backup is left behind. This cannot erase prior backups or recoverably wipe SSD sectors.</li>
+</ul>
+<div class="guide-code"><pre><code id="guide-code-11" class="language-sh">sharx vault status
+sharx vault migrate
+sharx known-hosts list
+sharx known-hosts forget prod  # explicit confirmation; verify the new key first
+sharx secret set prod         # hidden prompt
+sharx secret set prod --stdin # pipe from your secret source
+</code></pre><button class="icon-button copy-button" type="button" data-copy="guide-code-11" aria-label="Copy code example 11"><svg data-copy-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><svg data-check-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg></button></div>
+<p>Back up the encrypted registry <strong>and <code>key.json</code></strong>. Password-backed vaults also need their master password. Keychain-backed vaults additionally depend on the OS keychain entries: encrypted files alone are not a portable credential backup. Missing keys/corruption cause a refusal, never a reset.</p>
+<h3 id="1password-bitwarden-vault-environment">1Password, Bitwarden, Vault, environment</h3>
+<div class="guide-code"><pre><code id="guide-code-12" class="language-sh">sharx edit prod --auth password --secret &quot;env:PROD_SSH_PASSWORD&quot;
+sharx secret set prod --ref &quot;op://Infrastructure/production/password&quot;
+sharx secret set prod --ref &quot;bw:ITEM-ID&quot;
+sharx secret set prod --ref &quot;bw:ITEM-ID#ssh-password&quot;
+sharx secret set prod --ref &quot;vault:secret/production#password&quot;
+sharx secret set prod --passphrase --ref &quot;env:SSH_KEY_PASSPHRASE&quot;
+</code></pre><button class="icon-button copy-button" type="button" data-copy="guide-code-12" aria-label="Copy code example 12"><svg data-copy-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><svg data-check-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg></button></div>
+<p>Log into/unlock the official <code>op</code>, <code>bw</code>, or <code>vault</code> CLI yourself first. Existing sessions/environment (for example <code>BW_SESSION</code> or <code>VAULT_TOKEN</code>) are reused. Sharx resolves references only when connecting and does not copy external values into the registry. Provider failures do not relay arbitrary provider output that might contain secrets.</p>
+<h2 id="ssh-config-and-completions">SSH config and completions</h2>
+<div class="guide-code"><pre><code id="guide-code-13" class="language-sh">sharx import-ssh-config                    # ~/.ssh/config
+sharx import-ssh-config ./ssh-config --replace
+sharx export-ssh-config ./sharx-ssh-config
+
+# Bash
+source &lt;(sharx completion bash)
+# Zsh (run compinit first)
+source &lt;(sharx completion zsh)
+# Fish
+sharx completion fish | source
+# PowerShell (add to $PROFILE if desired)
+sharx completion powershell | Out-String | Invoke-Expression
+</code></pre><button class="icon-button copy-button" type="button" data-copy="guide-code-13" aria-label="Copy code example 13"><svg data-copy-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><svg data-check-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg></button></div>
+<p>SSH import supports concrete aliases, wildcard/default inheritance, negation, first-value precedence, quoted paths, recursive <code>Include</code> globs, and registered single-alias <code>ProxyJump</code>. Conditional <code>Match</code>, <code>ProxyCommand</code>, complex <code>ProxyJump</code> expressions, automatic forwarding, and remote commands are not executed/imported silently; warnings explain omissions. Exports contain no passwords, hooks, or private key contents.</p>
+<h2 id="automation">Automation</h2>
+<div class="guide-code"><pre><code id="guide-code-14" class="language-sh">sharx list --json
+sharx doctor --tag production --json
+sharx test all --json
+sharx tags list
+sharx tags add prod production,web
+sharx tags remove prod web
+sharx history --limit 50 --json
+
+sharx hook set pre-connect prod --command &quot;ssh-add ~/.ssh/id_ed25519&quot;
+sharx hook set post-disconnect prod --command &quot;echo session-ended&quot;
+sharx edit prod --startup &quot;tmux new-session -A -s sharx&quot;
+</code></pre><button class="icon-button copy-button" type="button" data-copy="guide-code-14" aria-label="Copy code example 14"><svg data-copy-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><svg data-check-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg></button></div>
+<p>Hook events: <code>pre-connect</code>, <code>post-connect</code>, <code>post-disconnect</code>, <code>on-error</code>. Without a profile name, hooks are global. Hooks are <strong>trusted local shell commands</strong>; <code>startup</code> is sent to the remote interactive shell. Hook environments include <code>SHARX_SERVER</code>, <code>SHARX_HOST</code>, <code>SHARX_USER</code>, <code>SHARX_EVENT</code>, and <code>SHARX_OPERATION</code>. Use <code>--no-hooks</code> for unattended operations that should not run hooks/plugins.</p>
+<p>JSON mode suppresses CLI prompts and spinners. Provide complete flags/credentials and <code>--yes</code> for explicit local confirmations. Native OS keychains/providers still need to be unlocked. Interactive <code>connect</code> is not a JSON operation; use <code>exec</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Exit</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>0</code></td>
+<td>Success</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td>General failure / mux not running</td>
+</tr>
+<tr>
+<td><code>2</code></td>
+<td>Invalid arguments, conflict, or missing explicit approval</td>
+</tr>
+<tr>
+<td><code>3</code></td>
+<td>Vault/credential problem</td>
+</tr>
+<tr>
+<td><code>4</code></td>
+<td>Profile/path not found</td>
+</tr>
+<tr>
+<td><code>5</code></td>
+<td>Connection, timeout, or failed health check</td>
+</tr>
+<tr>
+<td><code>6</code></td>
+<td>Unknown/changed SSH host key</td>
+</tr>
+<tr>
+<td><code>7</code></td>
+<td>Missing external dependency / unsupported native feature</td>
+</tr>
+<tr>
+<td><code>8</code></td>
+<td>Registry, plugin, or trust/configuration problem</td>
+</tr>
+<tr>
+<td><code>130</code></td>
+<td>Cancellation</td>
+</tr>
+</tbody></table></div>
+<p><code>exec</code> instead returns the remote process&#39;s exit code; explicit captured JSON includes it.</p>
+<h3 id="cloud-discovery">Cloud discovery</h3>
+<div class="guide-code"><pre><code id="guide-code-15" class="language-sh">sharx scan aws --profile dev --region us-east-1 --username ubuntu
+sharx scan aws --profile dev --region us-east-1 --username ubuntu --save
+sharx scan gcp --project my-project --username developer --save
+</code></pre><button class="icon-button copy-button" type="button" data-copy="guide-code-15" aria-label="Copy code example 15"><svg data-copy-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><svg data-check-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg></button></div>
+<p>Discovery uses authenticated <strong>AWS CLI</strong> <code>ec2 describe-instances</code> or <strong>gcloud CLI</strong> <code>compute instances list</code>; it never provisions or changes cloud resources. Preview is the default; only <code>--save</code> writes local profiles. <code>--private</code> selects private IPs. <code>--include-stopped</code> includes stopped instances. Existing profiles are skipped unless <code>--replace</code> is explicit. Discovery does not automatically trust/test discovered hosts.</p>
+<h2 id="team-workflows">Team workflows</h2>
+<div class="guide-code"><pre><code id="guide-code-16" class="language-sh">sharx team export ./sharx.json
+sharx team import ./sharx.json
+sharx team import ./sharx.json --replace
+
+sharx team init ./team-servers --remote git@github.com:YOUR-ORG/servers.git
+sharx team sync ./team-servers --push  # explicit approval required
+sharx team sync ./team-servers --pull --replace
+</code></pre><button class="icon-button copy-button" type="button" data-copy="guide-code-16" aria-label="Copy code example 16"><svg data-copy-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><svg data-check-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg></button></div>
+<p>Team files contain profiles/tags and <strong>external credential references only</strong>. Local passwords, passphrases, keychain IDs, history, trust decisions, hooks/startup commands, and plugins are omitted. Imports reject executable content and local-secret references. Private <strong>key contents</strong> are never exported; key <em>paths</em>, hostnames, usernames and descriptions are metadata, so review these before sharing.</p>
+<p>Updates preserve existing local credential bindings when appropriate. Team init requires a new/empty directory. Git pulls are fast-forward-only; pushes stage/commit <strong>only <code>sharx.json</code></strong> and refuse unrelated staged files. Git credentials must already be configured; Sharx disables interactive Git credential prompts.</p>
+<h2 id="optional-dashboard-and-plugins">Optional dashboard and plugins</h2>
+<div class="guide-code"><pre><code id="guide-code-17" class="language-sh">sharx dashboard --open
+sharx dashboard --check --open   # one explicit set of health probes
+sharx protocol install          # user-level sharx://connect/NAME links
+sharx protocol uninstall
+
+sharx plugin add ./examples/audit-plugin.mjs
+sharx plugin list
+sharx plugin remove audit-plugin
+</code></pre><button class="icon-button copy-button" type="button" data-copy="guide-code-17" aria-label="Copy code example 17"><svg data-copy-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><svg data-check-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg></button></div>
+<p>The dashboard binds only to <strong>127.0.0.1</strong>, uses a random token in the URL fragment, validates Host/Origin, and serves a restrictive CSP. It displays sanitized metadata, recent connection/check status, and copy/connect links. It cannot execute commands, modify profiles, or access secret values. There is no automatic recurring network scan.</p>
+<p>URL handlers require explicit installation and a stable built/installed executable. Windows opens PowerShell; macOS uses Terminal and an AppleScript application; Linux uses <code>x-terminal-emulator</code>/<code>xdg-mime</code>. Connect links accept <strong>only an existing registry name</strong>, never remote commands or options. Desktop-specific installation needs testing on your OS; the Windows/Linux/macOS handler implementations are provided.</p>
+<p>Plugins are self-contained ESM JavaScript files implementing hook functions. Installation requires explicit trust approval, copies the entry file, and records its SHA-256. A modified entrypoint fails closed. Plugins have <strong>full user permissions, not a sandbox</strong>; dependency/FS access is inherently trusted. See <a href="./plugins.html">plugin API</a>.</p>
+<h2 id="verification-and-release">Verification and release</h2>
+<div class="guide-code"><pre><code id="guide-code-18" class="language-sh">npm run check            # types, tests, Node build, CLI smoke tests, Pages build
+npm run build:binary
+npm run test:binary      # repeat CLI integration tests against the actual executable
+npm audit --audit-level=high
+</code></pre><button class="icon-button copy-button" type="button" data-copy="guide-code-18" aria-label="Copy code example 18"><svg data-copy-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><svg data-check-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg></button></div>
+<p>No test needs cloud credentials or accesses production servers. Native mux tests run on POSIX hosts and are skipped on Windows. Tests create/remove isolated temporary registries and a uniquely named Windows keychain test credential.</p>
+<p>Verification and releases are run explicitly; there are no repository GitHub Actions workflows. Building locally does not publish a package or release. See <a href="./development.html">development and release checks</a>.</p>
+<p>See <a href="./architecture.html">architecture</a>, <a href="../security/">security model</a>, and <a href="./status.html">implementation/validation status</a>.</p>
+<h2 id="landing-page">Landing page</h2>
+<p>The <a href="https://kstyagi23.github.io/sharx/">public site</a> is served by GitHub Pages. Run <code>npm run build:site</code> to refresh the published files in <code>docs/</code>, or <code>npm run dev:site</code> for a local preview. The site includes a persistent dark toggle, self-hosted fonts, copyable commands, a complete guide and SEO metadata. See <a href="./site.html">site setup</a>.</p>
+<p>No public open-source license has been chosen yet (<code>UNLICENSED</code>); choose one before publishing source for reuse.</p>
+</main><footer class="footer"><span>Sharx v2.0.0</span><nav aria-label="Footer navigation"><a href="../security/">Security</a><a href="../guide/">Guide</a></nav></footer></div><p id="copy-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p><script src="../assets/site.js" defer></script></body></html>

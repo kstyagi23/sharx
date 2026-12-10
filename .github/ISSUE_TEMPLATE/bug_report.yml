@@ -1,0 +1,43 @@
+name: Bug report
+description: Report a reproducible problem with Sharx.
+title: "bug: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include passwords, private keys, decrypted registries, provider tokens or dashboard URLs.
+        For a suspected vulnerability, review SECURITY.md before sharing details publicly.
+  - type: input
+    id: version
+    attributes:
+      label: Sharx version
+      description: Output of sharx version, or the commit used for a source build.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, CPU architecture, terminal and Node/Bun version (if applicable).
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Use redacted commands and example addresses, not production credentials.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include sanitized errors or logs.
+    validations:
+      required: true

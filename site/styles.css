@@ -209,6 +209,7 @@ summary { cursor: pointer; width: fit-content; }
 .install-start { min-width: 0; }
 .install-start .command-row { padding: 3px 6px 3px 14px; border-radius: 4px; background: var(--code-background); }
 .install-start .install-hint { margin: 9px 0 0; }
+.source-next { margin: 14px 0 5px; }
 .unavailable { margin: 0; font-size: 13px; line-height: 1.8; }
 .unavailable a { text-decoration: underline; text-underline-offset: 3px; }
 
@@ -229,6 +230,12 @@ summary { cursor: pointer; width: fit-content; }
 .guide p, .guide li { color: var(--muted); }
 .guide code { font: 12px/1.7 var(--font-mono); color: var(--foreground); }
 .guide pre { overflow-x: auto; padding: 18px 20px; border: 1px solid var(--border); border-radius: 7px; background: var(--code-background); }
+.guide-code { position: relative; }
+.guide-code pre { padding-right: 54px; }
+.guide-code > .copy-button { position: absolute; top: 10px; right: 10px; }
+.guide-toc { display: block; padding: 18px 20px; margin: 0 0 30px; border: 1px solid var(--border); border-radius: 7px; background: var(--code-background); }
+.guide-toc > p { margin: 0 0 10px; color: var(--foreground); font-size: 12px; font-weight: 550; }
+.guide-toc ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 20px; margin: 0; font-size: 12px; }
 .guide p > code, .guide li > code, .guide td > code { background: var(--code-background); padding: 2px 4px; border-radius: 3px; overflow-wrap: anywhere; }
 .guide .table-wrap { overflow-x: auto; }
 .guide table { border-collapse: collapse; font-size: 12px; width: 100%; }
@@ -316,6 +323,7 @@ summary { cursor: pointer; width: fit-content; }
   .footer-brand { align-items: flex-start; flex-direction: column; gap: 4px; }
   .footer nav { gap: 17px; padding-top: 6px; }
   .guide h1 { font-size: 35px; }
+  .guide-toc ul { grid-template-columns: 1fr; }
 }
 
 @media (pointer: coarse) {

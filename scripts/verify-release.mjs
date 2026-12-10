@@ -5,15 +5,15 @@ import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = fileURLToPath(new URL("../../", import.meta.url));
+const root = fileURLToPath(new URL("../", import.meta.url));
 const { version } = JSON.parse(await readFile(path.join(root, "package.json"), "utf8"));
-const tag = process.env.RELEASE_TAG;
+const tag = process.env.RELEASE_TAG ?? `v${version}`;
 assert.equal(typeof tag, "string", "RELEASE_TAG is required");
 assert.match(tag, /^v\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/);
 assert.equal(tag, `v${version}`, "The release tag must match package.json exactly");
 assert.ok(
   process.argv.length === 2 || (process.argv.length === 3 && process.argv[2] === "--tag-only"),
-  "Usage: node .github/scripts/verify-release.mjs [--tag-only]",
+  "Usage: node scripts/verify-release.mjs [--tag-only]",
 );
 
 if (process.argv[2] === "--tag-only") {

@@ -6,6 +6,8 @@ node_modules/
 
 # Build outputs
 dist/
+# Local site exports; the published docs/ site is intentionally tracked.
+site/dist/
 
 # Config files with credentials
 .sharx/
@@ -15,6 +17,7 @@ dist/
 .idea/
 *.swp
 *.swo
+.cora/
 
 # OS
 .DS_Store

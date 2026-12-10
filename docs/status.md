@@ -25,7 +25,7 @@ All four phases have concrete implementations:
 
 ## Platform/service-specific validation still needed
 
-- Actual Linux/macOS execution is handled by the GitHub matrix when the repository is pushed; cross-compilation alone is not an execution test.
+- Actual Linux/macOS execution must be checked on those platforms. There is no automated GitHub matrix; cross-compilation alone is not an execution test.
 - Native ControlMaster is tested by the POSIX suite, not on Windows.
 - macOS Keychain / Linux Secret Service behavior should be verified with unlocked real desktop keyrings. Their adapters are implemented; Windows's native adapter is tested locally.
 - AWS/GCP and 1Password/Bitwarden/Vault parsers/commands are fixture-tested. No production account has been used, so validate them with your own authenticated CLI sessions.
@@ -35,6 +35,6 @@ All four phases have concrete implementations:
 
 ## Release boundary
 
-CI/release workflows exist, but a configured GitHub remote and pushed commit/tag are needed for remote checks and publication. No provider login, production connection, system-wide install or public release is performed automatically.
+Checks and releases are explicit local operations; no GitHub Actions workflow files are maintained. `npm run check` verifies the repository and refreshes the Pages output. GitHub Pages publishes committed `docs/` changes pushed to `main`, but does not run the application tests or publish CLI releases.
 
-Before a public launch: run the platform matrix and real-service smoke tests, select a source license, configure private security reporting, and add platform signing/notarization if you need publisher-verified downloads. Checksums currently provide integrity, not publisher identity.
+Before a CLI release: run checks on each target platform and perform real-service smoke tests, select a source license, configure private security reporting, and add signing/notarization if you need publisher-verified downloads. Checksums currently provide integrity, not publisher identity. See [release guidance](../CONTRIBUTING.md#manual-releases).

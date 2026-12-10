@@ -4,20 +4,35 @@
   "description": "Secure, scriptable, cross-platform SSH workspace",
   "type": "module",
   "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kstyagi23/sharx.git"
+  },
+  "homepage": "https://kstyagi23.github.io/sharx/",
+  "bugs": {
+    "url": "https://github.com/kstyagi23/sharx/issues"
+  },
+  "keywords": ["ssh", "cli", "sftp", "tunnels", "keychain", "typescript"],
   "engines": { "node": ">=22" },
   "bin": {
     "sharx": "./dist/index.js"
   },
-  "files": ["dist/*.js", "dist/*.d.ts", "README.md", "SECURITY.md", "docs", "examples"],
+  "files": ["dist/*.js", "dist/*.d.ts", "README.md", "SECURITY.md", "CONTRIBUTING.md", "docs/*.md", "examples"],
   "scripts": {
+    "check": "npm run typecheck && npm test && npm run build && npm run test:smoke && npm run build:site",
     "build": "tsc",
     "build:binary": "node scripts/build.mjs --host",
     "build:all": "node scripts/build.mjs",
     "typecheck": "tsc --noEmit && tsc --project tsconfig.test.json && tsc --project tsconfig.compile.json",
     "test": "node --import tsx --test tests/*.test.ts tests/*.test.mjs",
+    "test:smoke": "node --test tests/cli.smoke.mjs",
     "test:binary": "node scripts/test-binary.mjs",
+    "verify:binary": "node scripts/verify-binary.mjs",
+    "verify:release": "node scripts/verify-release.mjs",
     "build:site": "node scripts/site.mjs",
     "test:site": "node --test tests/site.test.mjs",
+    "dev:site": "npm run build:site && node scripts/serve-site.mjs",
+    "setup:pages": "node scripts/pages.mjs",
     "dev": "tsx src/index.ts",
     "prepack": "npm run build"
   },

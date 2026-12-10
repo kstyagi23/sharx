@@ -23,13 +23,14 @@ after(() => {
 });
 
 function fixture(script) {
-  const directory = mkdtempSync(path.join(temporary, "sharx-automation-test-"));
+  const directory = mkdtempSync(path.join(temporary, "sharx-build-test-"));
   directories.push(directory);
-  mkdirSync(path.join(directory, ".github/scripts"), { recursive: true });
+  const folder = script === "cli.smoke.mjs" ? "tests" : "scripts";
+  mkdirSync(path.join(directory, folder), { recursive: true });
   mkdirSync(path.join(directory, "dist/binaries"), { recursive: true });
   writeFileSync(path.join(directory, "package.json"), JSON.stringify({ type: "module", version: "1.2.3" }));
-  const entry = path.join(directory, ".github/scripts", script);
-  copyFileSync(fileURLToPath(new URL(script, import.meta.url)), entry);
+  const entry = path.join(directory, folder, script);
+  copyFileSync(fileURLToPath(new URL(`../${folder}/${script}`, import.meta.url)), entry);
   return { directory, entry };
 }
 
@@ -68,7 +69,7 @@ function artifacts(directory) {
 }
 
 test("CLI smoke tests verify version, help, and unknown-command exit codes", () => {
-  const { directory, entry } = fixture("cli-smoke.test.mjs");
+  const { directory, entry } = fixture("cli.smoke.mjs");
   const cli = path.join(directory, "dist/index.js");
   writeFileSync(cli, `
     const command = process.argv[2];

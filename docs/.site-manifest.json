@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "files": [
+    ".nojekyll",
+    "404.html",
+    "_headers",
+    "assets/favicon.svg",
+    "assets/fonts/geist-LICENSE.txt",
+    "assets/fonts/geist-latin.woff2",
+    "assets/fonts/geist-mono-LICENSE.txt",
+    "assets/fonts/geist-mono-latin.woff2",
+    "assets/site.js",
+    "assets/social.png",
+    "assets/styles.css",
+    "guide/architecture.html",
+    "guide/development.html",
+    "guide/index.html",
+    "guide/plugins.html",
+    "guide/site.html",
+    "guide/status.html",
+    "index.html",
+    "robots.txt",
+    "security/index.html",
+    "sitemap.xml"
+  ]
+}

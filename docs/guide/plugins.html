@@ -1,0 +1,47 @@
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sharx plugin API — Sharx</title>
+  <meta name="description" content="Write explicitly approved, hash-checked JavaScript hooks for your Sharx SSH workflow.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sharx">
+  <meta property="og:title" content="Sharx plugin API — Sharx">
+  <meta property="og:description" content="Write explicitly approved, hash-checked JavaScript hooks for your Sharx SSH workflow.">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sharx plugin API — Sharx">
+  <meta name="twitter:description" content="Write explicitly approved, hash-checked JavaScript hooks for your Sharx SSH workflow.">
+  <link rel="canonical" href="https://kstyagi23.github.io/sharx/guide/plugins.html"><meta property="og:url" content="https://kstyagi23.github.io/sharx/guide/plugins.html">
+  <meta property="og:image" content="https://kstyagi23.github.io/sharx/assets/social.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Sharx. Your servers. A name away."><meta name="twitter:image" content="https://kstyagi23.github.io/sharx/assets/social.png">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preload" href="../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('sharx.theme')==='dark'?'dark':'light'}catch{document.documentElement.dataset.theme='light'}</script>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Sharx plugin API — Sharx","description":"Write explicitly approved, hash-checked JavaScript hooks for your Sharx SSH workflow.","url":"https://kstyagi23.github.io/sharx/guide/plugins.html","image":"https://kstyagi23.github.io/sharx/assets/social.png"}</script></head><body><a class="skip-link" href="#main">Skip to content</a><div class="page"><header class="header"><a class="wordmark" href="../" aria-label="Sharx home">sharx<span aria-hidden="true">.</span></a><nav aria-label="Main navigation"><a href="../guide/">Guide ↗</a><button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false"><svg data-icon="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.4 13.3A8.5 8.5 0 0 1 10.7 3.6 8.5 8.5 0 1 0 20.4 13.3Z"/></svg><svg data-icon="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="sr-only">Toggle dark mode</span></button></nav></header><main id="main" class="guide"><a class="back-link" href="../">← Back to Sharx</a><h1>Sharx plugin API</h1><p>Plugins are <strong>trusted local code with your full permissions</strong>. Review the source before approval. The entrypoint SHA-256 is checked before every lifecycle invocation; this is not dependency signing or sandboxing.</p>
+<p>Write a self-contained ESM <code>.mjs</code> file:</p>
+<div class="guide-code"><pre><code id="guide-code-1" class="language-js">export default {
+  hooks: {
+    &#39;pre-connect&#39;: async context =&gt; {
+      // context: {event, name, operation, server, error?}
+      // server contains sanitized metadata, not passwords/key contents.
+    },
+    &#39;post-connect&#39;: async context =&gt; {},
+    &#39;post-disconnect&#39;: async context =&gt; {},
+    &#39;on-error&#39;: async context =&gt; {},
+  },
+};
+</code></pre><button class="icon-button copy-button" type="button" data-copy="guide-code-1" aria-label="Copy code example 1"><svg data-copy-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><svg data-check-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg></button></div>
+<p>Then:</p>
+<div class="guide-code"><pre><code id="guide-code-2" class="language-sh">sharx plugin add ./my-plugin.mjs
+sharx plugin list
+sharx --no-hooks exec production -- uname -a
+sharx plugin remove my-plugin
+</code></pre><button class="icon-button copy-button" type="button" data-copy="guide-code-2" aria-label="Copy code example 2"><svg data-copy-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><svg data-check-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg></button></div>
+<p><code>--name</code> overrides the filename-based plugin identifier. <code>--yes</code> explicitly approves a scripted installation; it does not make the plugin safe.</p>
+<p>The approved entrypoint is copied into the registry&#39;s <code>plugins/</code> directory with a content-derived filename. Replacing its contents requires removal and a new approval. Relative dependencies are not copied; bundle dependencies into one file or intentionally manage trusted dependencies yourself.</p>
+<p>Hooks run global local-shell commands, then profile local-shell commands, then installed plugin handlers. Events fire before authentication, after authentication, after disconnect, and on errors. A failed pre-/post-connect handler prevents the requested SSH operation; post-disconnect failures are warnings. An on-error failure does not replace the original error.</p>
+<p>Each plugin handler has a 30-second application-level deadline. This does not interrupt blocking JS or kill arbitrary work a trusted plugin started. Plugins must release resources and return; a separate process is needed if you require hard isolation.</p>
+<p>Use <code>startup</code> on a profile for remote commands such as tmux. Local hooks are not remote session commands.</p>
+</main><footer class="footer"><span>Sharx v2.0.0</span><nav aria-label="Footer navigation"><a href="../security/">Security</a><a href="../guide/">Guide</a></nav></footer></div><p id="copy-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p><script src="../assets/site.js" defer></script></body></html>

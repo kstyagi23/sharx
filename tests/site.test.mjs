@@ -73,6 +73,28 @@ test('real deployment URLs generate absolute canonical/social tags and a subpath
   assert.equal(await fs.stat(path.join(output, 'sitemap.xml')).catch(() => undefined), undefined);
 });
 
+test('package metadata supplies real Pages URLs and a working source installation by default', async t => {
+  const output = await temporary(t);
+  const artifacts = path.join(output, 'local-artifacts');
+  await fs.mkdir(path.join(artifacts, 'binaries'), { recursive: true });
+  await fs.writeFile(path.join(artifacts, 'binaries', 'sharx-windows-x64.exe'), 'not for publication');
+  const result = await buildSite({ output, artifacts, siteURL: 'https://kstyagi23.github.io/sharx/', repositoryURL: 'https://github.com/kstyagi23/sharx', downloadURL: '' });
+  assert.equal(result.downloads, 0);
+  const html = await fs.readFile(path.join(output, 'index.html'), 'utf8');
+  assert.match(html, /git clone https:\/\/github\.com\/kstyagi23\/sharx\.git/);
+  assert.match(html, /npm ci\nnpm run build/);
+  assert.match(html, /node dist\/index\.js regpath add/);
+  assert.match(html, /rel="canonical" href="https:\/\/kstyagi23\.github\.io\/sharx\/"/);
+  assert.match(html, /href="https:\/\/github\.com\/kstyagi23\/sharx\/"/);
+  assert.ok(!html.includes('Release downloads are not configured'));
+  assert.ok(!html.includes('id="download-platform"'));
+  assert.equal(await fs.stat(path.join(output, 'downloads')).catch(() => undefined), undefined);
+  assert.equal(await fs.readFile(path.join(output, '.nojekyll'), 'utf8'), '');
+  const defaults = await buildSite({ output, artifacts, downloadURL: '' });
+  const { homepage } = JSON.parse(await fs.readFile(path.join(root, 'package.json'), 'utf8'));
+  assert.equal(defaults.siteURL, homepage);
+});
+
 test('download links only point to supplied artifacts or an explicit release base', async t => {
   const temporaryRoot = await temporary(t), output = path.join(temporaryRoot, 'output'), artifacts = path.join(temporaryRoot, 'artifacts');
   await fs.mkdir(path.join(artifacts, 'binaries'), { recursive: true });
@@ -90,6 +112,35 @@ test('download links only point to supplied artifacts or an explicit release bas
   const external = await buildSite({ ...neutral, output, downloadURL: 'https://downloads.sharx.example/v2/' });
   assert.equal(external.downloads, 8);
   assert.match(await fs.readFile(path.join(output, 'index.html'), 'utf8'), /https:\/\/downloads\.sharx\.example\/v2\/sharx-linux-arm64/);
+  assert.equal(await fs.stat(path.join(output, 'downloads', 'sharx-windows-x64.exe')).catch(() => undefined), undefined);
+});
+
+test('rebuilds remove only obsolete generated downloads and preserve authored documentation', async t => {
+  const temporaryRoot = await temporary(t), output = path.join(temporaryRoot, 'output'), artifacts = path.join(temporaryRoot, 'artifacts');
+  await fs.mkdir(path.join(artifacts, 'binaries'), { recursive: true });
+  await fs.writeFile(path.join(artifacts, 'binaries', 'sharx-linux-x64'), 'test executable');
+  await fs.mkdir(output);
+  await fs.writeFile(path.join(output, 'usage.md'), '# Keep this guide\n');
+  await fs.writeFile(path.join(output, 'notes.txt'), 'User notes\n');
+  await buildSite({ ...neutral, output, artifacts, includeDownloads: true });
+  assert.equal((await fs.stat(path.join(output, 'downloads', 'sharx-linux-x64'))).isFile(), true);
+  await buildSite({ ...neutral, output, artifacts });
+  assert.equal(await fs.stat(path.join(output, 'downloads', 'sharx-linux-x64')).catch(() => undefined), undefined);
+  assert.equal(await fs.readFile(path.join(output, 'usage.md'), 'utf8'), '# Keep this guide\n');
+  assert.equal(await fs.readFile(path.join(output, 'notes.txt'), 'utf8'), 'User notes\n');
+  const manifest = JSON.parse(await fs.readFile(path.join(output, '.site-manifest.json'), 'utf8'));
+  assert.ok(manifest.files.includes('.nojekyll'));
+  assert.ok(!manifest.files.some(file => file.endsWith('.md') || file.startsWith('downloads/')));
+});
+
+test('invalid output manifests cannot cause deletion of user files or parent paths', async t => {
+  const output = await temporary(t);
+  await fs.writeFile(path.join(output, 'usage.md'), 'keep');
+  for (const file of ['usage.md', '../outside.txt', 'guide/../usage.md']) {
+    await fs.writeFile(path.join(output, '.site-manifest.json'), JSON.stringify({ version: 1, files: [file] }));
+    await assert.rejects(buildSite({ ...neutral, output }), /Invalid site manifest/);
+    assert.equal(await fs.readFile(path.join(output, 'usage.md'), 'utf8'), 'keep');
+  }
 });
 
 test('theme boot defaults white, restores an explicit dark preference and survives blocked storage', () => {
@@ -114,6 +165,29 @@ test('generated guide and landing links resolve to real local pages and assets',
       let file = path.join(output, decodeURIComponent(url.pathname.slice(1)));
       if (url.pathname.endsWith('/')) file = path.join(file, 'index.html');
       assert.equal((await fs.stat(file).catch(() => undefined))?.isFile(), true, `${route || 'index.html'} → ${href}`);
+    }
+  }
+});
+
+test('the full user guide retains advanced commands and adds working heading links and copy buttons', async t => {
+  const output = await temporary(t);
+  await buildSite({ ...neutral, output });
+  const html = await fs.readFile(path.join(output, 'guide', 'index.html'), 'utf8');
+  assert.match(html, /sharx team sync/);
+  assert.match(html, /sharx scan aws/);
+  assert.match(html, /AES-256-GCM/);
+  assert.match(html, /aria-label="On this page"/);
+  assert.match(html, /id="standalone-executables"/);
+  assert.match(html, /href="#install-develop"/);
+  assert.match(html, /data-copy="guide-code-1"/);
+  assert.match(html, /id="copy-status"/);
+  assert.match(html, /href="\.\/development\.html"/);
+  for (const route of ['guide/index.html', 'guide/development.html', 'guide/site.html', 'security/index.html']) {
+    const page = await fs.readFile(path.join(output, route), 'utf8');
+    const ids = [...page.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
+    assert.equal(new Set(ids).size, ids.length, `${route}: duplicate IDs`);
+    for (const match of page.matchAll(/href="#([^"]+)"/g)) {
+      assert.ok(ids.includes(match[1]), `${route}: missing anchor ${match[1]}`);
     }
   }
 });

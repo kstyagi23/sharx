@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kstyagi23.github.io/sharx/sitemap.xml

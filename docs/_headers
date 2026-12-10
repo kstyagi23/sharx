@@ -1,0 +1,6 @@
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-Dm5TnW7LCVgI9MSIr9vIr3NhmFHl1UOEVGjSRRc8AVY=' 'sha256-p9pjf2hWDGG5GdvFiTQuHPxGyq+F/pDEQMZZVJN1on0=' 'sha256-LYJgdN5Ins/5AJ8SGKk+d/lT4BVuGPZMMDnIPveVWwk=' 'sha256-dCemxrTRPE2FGYFLt533RIdoq2Mx4izltbIwyKc9r+0=' 'sha256-ToOuJEYiWwJa+0V1rHSIinSm+kNrHLhOh6yMwRgDfI8=' 'sha256-8LjsYU+YSqG9BdSX6gfg78/JLQvPieoBCdyk6IqUmok=' 'sha256-KdCnhlLeh4VMsEMZCXFR2jo9KNyylsaeqfXvyiag8ig=' 'sha256-mijfwqk9HzWCJvogQFImMjZIlRLZkNhfvJ7Fp/D1Raw=' 'sha256-GjpjIiH7ymrvKtohuePo+vfmQCU4GJTrhE8FauqSWaE='; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'self'; frame-ancestors 'none'; form-action 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+/assets/*
+  Cache-Control: public, max-age=86400

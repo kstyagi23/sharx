@@ -1,1 +1,11 @@
 * text=auto eol=lf
+
+# Keep generated Pages output out of language statistics and code review noise.
+docs/*.html linguist-generated=true
+docs/**/*.html linguist-generated=true
+docs/assets/** linguist-generated=true
+docs/.site-manifest.json linguist-generated=true
+docs/.nojekyll linguist-generated=true
+docs/_headers linguist-generated=true
+docs/robots.txt linguist-generated=true
+docs/sitemap.xml linguist-generated=true
